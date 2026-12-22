@@ -1,0 +1,13 @@
+# Ne jamais publier : certificats, mots de passe et appli signée
+SamsungCertificate/
+*.p12
+*.pwd
+*.pri
+*.crt
+*.csr
+profiles.xml
+device-profile.xml
+*.wgt
+author-signature.xml
+signature*.xml
+.sign/

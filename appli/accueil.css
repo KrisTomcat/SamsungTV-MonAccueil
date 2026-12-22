@@ -1,0 +1,38 @@
+/* La photo remplit la fenêtre. Écran dessiné en 1920 x 1080, puis mis à l'échelle de la fenêtre par accueil.js.
+   Pas de propriété récente ("gap", "inset", "aspect-ratio") : les télés de 2020 ont un vieux navigateur. */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#ecran { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; color: #fff;
+  transform-origin: 0 0; font-family: Roboto, "Segoe UI", Arial, sans-serif; }
+.fond, #voile, #lueur { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.fond { background-size: cover; background-position: center; opacity: 0; transition: opacity 1.4s; }
+.fond.visible { opacity: 1; }
+#voile { background: linear-gradient(rgba(0,0,0,.70), rgba(0,0,0,.25) 28%, rgba(0,0,0,.15) 50%, rgba(0,0,0,.55) 75%, rgba(0,0,0,.90)); }
+#lueur { opacity: .38; }
+#entete { position: absolute; left: 98px; top: 76px; text-shadow: 0 2px 12px rgba(0,0,0,.55); }
+#bonjour, #date { font-size: 21px; font-weight: 500; letter-spacing: 4px; color: rgba(255,255,255,.72); text-transform: uppercase; }
+#heure { font-family: "Roboto Thin", Roboto, "Segoe UI Light", "Segoe UI", sans-serif; font-weight: 200; font-size: 116px; line-height: 130px; margin-left: -4px; }
+#date { margin-top: 6px; }
+#meteo { height: 44px; margin-top: 28px; font-size: 34px; line-height: 44px; }
+#icone svg { width: 44px; height: 44px; margin-right: 14px; vertical-align: top; }
+#prevision { margin-top: 6px; font-size: 24px; color: rgba(255,255,255,.82); }
+#titre { position: absolute; left: 114px; top: 650px; font-size: 68px; line-height: 90px;
+  font-family: "Roboto Light", Roboto, "Segoe UI Light", "Segoe UI", sans-serif; font-weight: 300; text-shadow: 0 0 36px rgba(0,0,0,.45); }
+#barre { position: absolute; left: 96px; top: 766px; width: 1728px; height: 254px; box-sizing: border-box; padding: 43px 20px;
+  display: flex; border-radius: 52px; background: rgba(255,255,255,.13); border: 2px solid rgba(255,255,255,.09); }
+.tuile { flex: 1 1 0; height: 168px; margin: 0 20px; border-radius: 22px; background-size: 104% 104%; background-position: center;
+  color: #fff; font-size: 38px; font-weight: 500; line-height: 168px; text-align: center; white-space: nowrap; cursor: pointer; transition: transform .22s cubic-bezier(.2,1.4,.4,1), box-shadow .22s; }
+.tuile.choisie { transform: scale(1.12); box-shadow: 0 16px 36px rgba(0,0,0,.5), inset 0 0 0 3px rgba(255,255,255,.85); }
+#plein { position: absolute; right: 96px; top: 72px; padding: 0 30px; font-size: 22px; line-height: 58px; font-weight: 500; border-radius: 30px;
+  background: rgba(0,0,0,.4); border: 2px solid rgba(255,255,255,.2); cursor: pointer; }
+/* Bouton des casques : seulement sur la télé, atteint avec la flèche du haut. */
+#casques { display: none; position: absolute; right: 96px; top: 72px; padding: 0 30px; font-size: 26px; line-height: 62px; font-weight: 500; border-radius: 32px;
+  background: rgba(0,0,0,.4); border: 2px solid rgba(255,255,255,.2); transition: transform .2s; }
+#casques svg { width: 30px; height: 30px; margin-right: 14px; vertical-align: -6px; }
+#casques.choisi { background: rgba(255,255,255,.95); color: #111; transform: scale(1.08); }
+#plein:hover { background: rgba(255,255,255,.95); color: #111; }
+#message { position: absolute; left: 50%; top: 470px; transform: translateX(-50%); padding: 24px 44px; border-radius: 40px;
+  font-size: 30px; white-space: nowrap; color: #111; background: rgba(255,255,255,.95); opacity: 0; transition: opacity .25s; pointer-events: none; }
+#message.visible { opacity: 1; }
+/* Prise HDMI à l'écran : la page devient transparente pour laisser voir la fenêtre TV dessous. */
+html.hdmi, html.hdmi body { background: transparent; }
+html.hdmi #ecran, html.hdmi .fond, html.hdmi #voile, html.hdmi #lueur { display: none; }
